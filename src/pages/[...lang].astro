@@ -1,10 +1,23 @@
 ﻿---
 import { translations, type Locale } from '../translations';
-import Computer from '../components/Computer.astro';
+
 import {
   ArrowDown,
-  ArrowUpRight,
-  ArrowUp,
+  Menu,
+  X,
+  Car,
+  Phone,
+  ExternalLink,
+  GraduationCap,
+  Terminal,
+  BookOpen,
+  Briefcase,
+  Calendar,
+  Code,
+  Server,
+  Wrench,
+  Database,
+  Award,
   Github,
   Linkedin,
   Mail,
@@ -12,8 +25,7 @@ import {
   Languages,
 } from 'lucide-astro';
 import Analytics from '@vercel/analytics/astro';
-import '@fontsource-variable/space-grotesk/index.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
+
 import '../style.css';
 
 export function getStaticPaths() {
@@ -25,6 +37,7 @@ const t = translations[lang];
 const projects = [
   {
     id: 'dax',
+    tech: ['Rust', 'egui', 'OpenGL'],
     name: 'daX',
     url: 'https://dax-terminal.pages.dev/',
     repo: 'dax',
@@ -34,6 +47,7 @@ const projects = [
   },
   {
     id: 'kyrven',
+    tech: ['React', 'Rust', 'WebAssembly'],
     name: 'Kyrven PDF',
     url: 'https://kyrven-pdf.pages.dev/#playground',
     repo: 'kyrven-react-pdf-viewer',
@@ -45,6 +59,23 @@ const projects = [
 const github = 'https://github.com/OscarGE11';
 const linkedin = 'https://www.linkedin.com/in/oscar-garciaesp/';
 const email = 'geoscar1100@gmail.com';
+const labels = t.contact.labels;
+const contacts = [
+  { icon: Mail, label: labels.email, href: 'mailto:' + email, value: email },
+  {
+    icon: Phone,
+    label: labels.phone,
+    href: 'tel:+34695653041',
+    value: '+34 695 653 041',
+  },
+  {
+    icon: Linkedin,
+    label: labels.linkedin,
+    href: linkedin,
+    value: 'oscargarciaesp',
+  },
+  { icon: Github, label: labels.github, href: github, value: 'OscarGE11' },
+];
 ---
 
 <!doctype html>
@@ -61,168 +92,308 @@ const email = 'geoscar1100@gmail.com';
   </head>
   <body id="hero">
     <header>
-      <div class="wrap bar">
+      <div class="bar">
         <a class="brand" href="#hero" aria-label="Óscar García">
-          <span>&gt;_</span>ÓG
+          ÓG
         </a>
-        <nav>
-          {(['projects', 'about', 'experience', 'contact'] as const).map(
+        <nav id="menu">
+          {(['about', 'experience', 'projects', 'contact'] as const).map(
             (key) => (
               <a href={'#' + key}>{t.nav[key]}</a>
             ),
           )}
         </nav>
-        <a class="lang" href={es ? '/en/' : '/'} hreflang={es ? 'en' : 'es'}>
-          <Languages size={17} />
+        <a
+          class="lang"
+          href={es ? '/en/' : '/'}
+          hreflang={es ? 'en' : 'es'}
+          aria-label={es ? 'Switch to English' : 'Cambiar a español'}
+        >
+          <Languages size={16} />
           {t.nav.switchTo}
         </a>
+        <button
+          aria-expanded="false"
+          aria-controls="menu"
+          aria-label={es ? 'Menú' : 'Menu'}
+        >
+          <Menu size={21} />
+          <X size={21} />
+        </button>
       </div>
     </header>
-    <main class="wrap">
+    <main>
       <div class="intro">
-        <div>
-          <div class="location">
-            <MapPin size={16} /> Móstoles, Madrid
-          </div>
-          <h1>Óscar García</h1>
-          <p class="role">{t.hero.title}</p>
-          <p class="summary">{t.hero.description}</p>
-          <div class="actions">
-            <a class="primary" href="#projects">
-              {t.hero.viewProjects}
-              <ArrowDown size={18} />
-            </a>
-            <a class="social" aria-label="GitHub" href={github}>
-              <Github />
-            </a>
-            <a class="social" aria-label="LinkedIn" href={linkedin}>
-              <Linkedin />
-            </a>
-            <a
-              class="social"
-              aria-label={t.hero.contactMe}
-              href={'mailto:' + email}
-            >
-              <Mail />
-            </a>
-          </div>
+        <h1>Óscar García</h1>
+        <p class="role">{t.hero.title}</p>
+        <p class="summary">
+          {t.hero.description
+            .split(/(TypeScript|Rust|Python)/)
+            .map((part, i) => (i % 2 ? <strong>{part}</strong> : part))}
+        </p>
+        <div class="actions">
+          <a href="#contact">{t.hero.contactMe}</a>
+          <a href="#projects">{t.hero.viewProjects}</a>
         </div>
-        <Computer />
-      </div>
-      <section id="projects">
-        <h2>{t.projects.title}</h2>
-        <div class="grid">
-          {projects.map((p) => (
-            <article class={p.id}>
-              <a href={p.url} class="project">
-                <img
-                  width="1360"
-                  height="850"
-                  src={'/images/' + p.id + '.webp'}
-                  alt={(es ? 'Portada de ' : 'Homepage of ') + p.name}
-                />
-                <h3>
-                  {p.name}
-                  <ArrowUpRight />
-                </h3>
+        <div class="social">
+          {[contacts[3], contacts[2], contacts[0]].map(
+            ({ icon: Icon, label, href }) => (
+              <a href={href} aria-label={label}>
+                <Icon />
               </a>
-              <p>{p.text}</p>
-              <div class="links">
-                <a href={p.url}>
-                  {p.id === 'dax'
-                    ? t.projects.viewProject
-                    : es
-                      ? 'Probar visor'
-                      : 'Try viewer'}{' '}
-                  <ArrowUpRight size={17} />
-                </a>
-                <a href={github + '/' + p.repo}>
-                  <Github size={16} /> GitHub
-                </a>
+            ),
+          )}
+        </div>
+        <a class="down" href="#about" aria-label={t.about.title}>
+          <ArrowDown />
+        </a>
+      </div>
+      <section id="about">
+        <div class="wrap">
+          <h2>{t.about.title}</h2>
+          <div class="grid">
+            <div class="bio">
+              <p>{t.about.paragraph1}</p>
+              <p>{t.about.paragraph2}</p>
+            </div>
+            <div class="stack">
+              {t.about.highlights.map(({ title, text }, i) => {
+                const Icon = [GraduationCap, Terminal, BookOpen][i];
+                return (
+                  <div class="row">
+                    <span class="icon">
+                      <Icon size={20} />
+                    </span>
+                    <div>
+                      <h3>{title}</h3>
+                      <p class="small">{text}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="experience">
+        <div class="wrap">
+          <h2>{t.experience.title}</h2>
+          {t.experience.items.map((job, i) => (
+            <article class="card job">
+              <div class="heading">
+                <div class="row">
+                  <span class="icon">
+                    <Briefcase size={20} />
+                  </span>
+                  <div>
+                    <h3>{job.position}</h3>
+                    <strong>{job.company}</strong>
+                  </div>
+                </div>
+                <div class="date">
+                  <Calendar size={16} />
+                  {job.period}
+                  {i === 0 && <b>{t.experience.current}</b>}
+                </div>
               </div>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section id="about" class="split">
-        <h2>{t.about.title}</h2>
-        <div>
-          <p>{t.about.paragraph1}</p>
-          <p>{t.about.paragraph2}</p>
-          <h3 id="skills">{t.skills.title}</h3>
-          {t.skills.categories.map((c) => (
-            <p>
-              <strong>{c.title}</strong> · {c.skills.join(', ')}
-            </p>
-          ))}
-        </div>
-      </section>
-      <section id="experience" class="split">
-        <h2>{t.experience.title}</h2>
-        <div>
-          {t.experience.items.map((job) => (
-            <article class="job">
-              <small>{job.period}</small>
-              <h3>{job.company}</h3>
-              <strong>{job.position}</strong>
               <ul>
                 {job.description.map((line) => (
                   <li>{line}</li>
                 ))}
               </ul>
-              <div class="tools">{job.technologies.join(' · ')}</div>
+              <div class="tags">
+                {job.technologies.map((tech) => (
+                  <span>{tech}</span>
+                ))}
+              </div>
             </article>
           ))}
         </div>
       </section>
-      <section id="education" class="split">
-        <h2>{t.education.title}</h2>
-        <div>
-          {t.education.educationItems.map((item) => (
-            <>
-              <h3>{item.title}</h3>
-              <p>
-                {item.institution} · {item.period}
-              </p>
-            </>
-          ))}
-          <h3>{t.education.courses}</h3>
-          <ul>
-            {t.education.certifications.map((c) => (
-              <li>
-                {c.title} · {c.platform}
-              </li>
-            ))}
-          </ul>
-          <h3>{t.education.languages}</h3>
-          {t.education.languagesList.map((l) => (
-            <p>
-              {l.language} · {l.level}
-            </p>
-          ))}
+      <section id="skills">
+        <div class="wrap">
+          <h2>{t.skills.title}</h2>
+          <div class="grid">
+            {t.skills.categories.map((cat, i) => {
+              const Icon = [Code, Server, Wrench, Database][i];
+              return (
+                <article class="card">
+                  <h3>
+                    <span class="icon">
+                      <Icon />
+                    </span>
+                    {cat.title}
+                  </h3>
+                  <div class="tags">
+                    {cat.skills.map((skill) => (
+                      <span>{skill}</span>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
-      <section id="contact" class="split">
-        <h2>{t.contact.letsTalk}</h2>
-        <div>
-          <p>{t.contact.intro}</p>
-          <a class="email" href={'mailto:' + email}>
-            {email} <ArrowUpRight />
-          </a>
-          <div class="links">
-            <a href="tel:+34695653041">+34 695 653 041</a>
-            <a href={github}>GitHub</a>
-            <a href={linkedin}>LinkedIn</a>
+      <section id="projects">
+        <div class="wrap">
+          <h2>{t.projects.title}</h2>
+          <div class="grid">
+            {projects.map((p) => (
+              <article class={'card ' + p.id}>
+                <a class="project" href={p.url}>
+                  <img
+                    width="1360"
+                    height="850"
+                    loading="lazy"
+                    src={'/images/' + p.id + '.webp'}
+                    alt={(es ? 'Portada de ' : 'Homepage of ') + p.name}
+                  />
+                  <h3>
+                    {p.name}
+                    <ExternalLink size={20} />
+                  </h3>
+                </a>
+                <p>{p.text}</p>
+                <div class="tags">
+                  {p.tech.map((tech) => (
+                    <span>{tech}</span>
+                  ))}
+                </div>
+                <div class="links">
+                  <a href={p.url}>
+                    {p.id === 'dax'
+                      ? t.projects.viewProject
+                      : es
+                        ? 'Probar visor'
+                        : 'Try viewer'}
+                    <ExternalLink size={16} />
+                  </a>
+                  <a href={github + '/' + p.repo}>
+                    <Github size={16} />
+                    GitHub
+                  </a>
+                </div>
+              </article>
+            ))}
           </div>
-          <p>{t.contact.availabilityItems.join(' · ')}</p>
+        </div>
+      </section>
+      <section id="education">
+        <div class="wrap">
+          <h2>{t.education.title}</h2>
+          <div class="grid">
+            <div>
+              <h3>
+                <GraduationCap />
+                {t.education.officialEducation}
+              </h3>
+              {t.education.educationItems.map((item) => (
+                <article class="card row">
+                  <span class="icon">
+                    <GraduationCap size={20} />
+                  </span>
+                  <div>
+                    <h4>{item.title}</h4>
+                    <strong>{item.institution}</strong>
+                    <p class="small">{item.period}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div>
+              <h3>
+                <BookOpen />
+                {t.education.languages}
+              </h3>
+              <div class="card stack">
+                {t.education.languagesList.map((l) => (
+                  <div class="language">
+                    {l.language}
+                    <b>{l.level}</b>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <h3>
+            <Award />
+            {t.education.courses}
+          </h3>
+          <div class="grid courses">
+            {t.education.certifications.map((c) => (
+              <article class="card row">
+                <span class="icon">
+                  <Award size={16} />
+                </span>
+                <div>
+                  <h4>{c.title}</h4>
+                  <p>{c.platform}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="contact">
+        <div class="wrap">
+          <h2>{t.contact.title}</h2>
+          <div class="grid">
+            <div>
+              <h3>{t.contact.letsTalk}</h3>
+              <p>{t.contact.intro}</p>
+              <div class="card stack">
+                <h4>{t.contact.availability}</h4>
+                {t.contact.availabilityItems.map((item, i) => {
+                  const Icon = i ? Car : MapPin;
+                  return (
+                    <p class="row small">
+                      <Icon size={20} />
+                      {item}
+                    </p>
+                  );
+                })}
+              </div>
+            </div>
+            <div>
+              <h3>{t.contact.contactInfo}</h3>
+              {contacts.map(({ icon: Icon, label, href, value }) => (
+                <a class="card row" href={href}>
+                  <span class="icon">
+                    <Icon size={20} />
+                  </span>
+                  <span>
+                    <span class="small">{label}</span>
+                    {value}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <footer>{t.contact.copyright}</footer>
         </div>
       </section>
     </main>
-    <footer class="wrap">
-      {t.contact.copyright}
-      <a href="#hero" aria-label={es ? 'Volver arriba' : 'Back to top'}>
-        <ArrowUp />
-      </a>
-    </footer>
+    <script>
+      const header = document.querySelector('header')!;
+      const toggle = header.querySelector('button')!;
+      function menu(open: boolean) {
+        header.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      }
+      toggle.onclick = () => menu(!header.classList.contains('open'));
+      header.querySelector('nav')!.onclick = () => menu(false);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && header.classList.contains('open')) {
+          menu(false);
+          toggle.focus();
+        }
+      });
+      function updateHeader() {
+        header.classList.toggle('scrolled', window.scrollY > 50);
+      }
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
+    </script>
   </body>
 </html>

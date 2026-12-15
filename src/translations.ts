@@ -1,4 +1,4 @@
-export type Locale = 'es' | 'en';
+﻿export type Locale = 'es' | 'en';
 
 export const translations = {
   es: {
@@ -24,9 +24,23 @@ export const translations = {
     about: {
       title: 'Sobre mí',
       paragraph1:
-        'Organicé la migración de un sistema a arquitectura multitenant, reduciendo los tiempos de despliegue y agilizando el alta de nuevos tenants.',
+        'Pasé de desarrollar software para logística a trabajar en el sector hipotecario. Ahora, en gibobs allbanks, trabajo sobre todo con TypeScript y React.',
       paragraph2:
-        'Me interesa que las aplicaciones puedan crecer y que el equipo pueda mantenerlas con facilidad.',
+        'En gibobs, cambiar los colores de un cliente implicaba volver a compilar la aplicaci?n. Organic? la migraci?n para que esos ajustes se cargaran al abrirla.',
+      highlights: [
+        {
+          title: 'Ingeniería Informática',
+          text: 'Grado en curso en la Universidad Internacional de Valencia.',
+        },
+        {
+          title: 'daX',
+          text: 'Hice una terminal en Rust donde puedo abrir el README en otra pestaña sin salir de la consola.',
+        },
+        {
+          title: 'Kyrven PDF',
+          text: 'Creé un componente de React para leer PDF sin tener que subirlos a un servidor.',
+        },
+      ],
     },
     experience: {
       title: 'Experiencia laboral',
@@ -113,6 +127,11 @@ export const translations = {
       courses: 'Cursos y certificaciones',
       educationItems: [
         {
+          title: 'Grado en Ingeniería Informática',
+          institution: 'Universidad Internacional de Valencia (VIU)',
+          period: 'En curso',
+        },
+        {
           title: 'Técnico Superior en Desarrollo de Aplicaciones Web (DAW)',
           institution: 'IES Arquitecto Ventura Rodríguez',
           period: '2022 - 2024',
@@ -177,9 +196,23 @@ export const translations = {
     about: {
       title: 'About Me',
       paragraph1:
-        'I led the migration of a system to a multitenant architecture, reducing deployment times and speeding up the onboarding of new tenants.',
+        'I went from building logistics software to working on mortgage applications. I now work at gibobs allbanks while studying Computer Engineering at VIU.',
       paragraph2:
-        'I care about building applications that scale and are easy for the team to maintain.',
+        'At gibobs, even changing a client?s colors used to require rebuilding the app. I led the move to a shared build that loads each client’s settings and styles at runtime.',
+      highlights: [
+        {
+          title: 'Computer Engineering',
+          text: 'Undergraduate student at Universidad Internacional de Valencia.',
+        },
+        {
+          title: 'daX',
+          text: 'I built a terminal in Rust that lets me read a README in a tab alongside my shell.',
+        },
+        {
+          title: 'Kyrven PDF',
+          text: 'I built a React component that renders PDFs locally in the browser.',
+        },
+      ],
     },
     experience: {
       title: 'Work Experience',
@@ -265,6 +298,11 @@ export const translations = {
       languages: 'Languages',
       courses: 'Courses & Certifications',
       educationItems: [
+        {
+          title: 'Bachelor’s Degree in Computer Engineering',
+          institution: 'Universidad Internacional de Valencia (VIU)',
+          period: 'In progress',
+        },
         {
           title: 'Higher Technician in Web Application Development',
           institution: 'IES Arquitecto Ventura Rodríguez',
