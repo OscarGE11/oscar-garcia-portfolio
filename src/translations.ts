@@ -24,9 +24,9 @@ export const translations = {
     about: {
       title: 'Sobre mí',
       paragraph1:
-        'Pasé de desarrollar software para logística a trabajar en el sector hipotecario. Ahora, en gibobs allbanks, trabajo sobre todo con TypeScript y React.',
+        'Pasé de desarrollar software para logística a trabajar en el sector hipotecario. Ahora compagino mi trabajo en gibobs allbanks con el Grado en Ingeniería Informática en la VIU.',
       paragraph2:
-        'En gibobs, cambiar los colores de un cliente implicaba volver a compilar la aplicaci?n. Organic? la migraci?n para que esos ajustes se cargaran al abrirla.',
+        'En gibobs, algo tan sencillo como cambiar los colores de un cliente implicaba volver a compilar la aplicación. Organicé la migración para que esos ajustes se cargaran al abrirla.',
       highlights: [
         {
           title: 'Ingeniería Informática',
@@ -198,7 +198,7 @@ export const translations = {
       paragraph1:
         'I went from building logistics software to working on mortgage applications. I now work at gibobs allbanks while studying Computer Engineering at VIU.',
       paragraph2:
-        'At gibobs, even changing a client?s colors used to require rebuilding the app. I led the move to a shared build that loads each client’s settings and styles at runtime.',
+        'At gibobs, even changing a client’s colors used to require rebuilding the app. I led the move to a shared build that loads each client’s settings and styles at runtime.',
       highlights: [
         {
           title: 'Computer Engineering',
