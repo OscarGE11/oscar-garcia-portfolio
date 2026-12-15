@@ -1,22 +1,20 @@
 ﻿---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+
 import { translations, type Locale } from '../translations';
 
 import {
   ArrowDown,
+  ArrowUpRight,
   Menu,
   X,
   Car,
   Phone,
   ExternalLink,
   GraduationCap,
-  Terminal,
-  BookOpen,
-  Briefcase,
-  Calendar,
-  Code,
-  Server,
-  Wrench,
-  Database,
+  Layers,
   Award,
   Github,
   Linkedin,
@@ -31,12 +29,15 @@ import '../style.css';
 export function getStaticPaths() {
   return [{ params: { lang: undefined } }, { params: { lang: 'en' } }];
 }
+
 const lang: Locale = Astro.params.lang === 'en' ? 'en' : 'es';
 const es = lang === 'es';
 const t = translations[lang];
+
 const projects = [
   {
     id: 'dax',
+    badge: es ? 'Terminal Nativa' : 'Native Terminal',
     tech: ['Rust', 'egui', 'OpenGL'],
     name: 'daX',
     url: 'https://dax-terminal.pages.dev/',
@@ -47,19 +48,22 @@ const projects = [
   },
   {
     id: 'kyrven',
+    badge: 'React + WASM',
     tech: ['React', 'Rust', 'WebAssembly'],
     name: 'Kyrven PDF',
     url: 'https://kyrven-pdf.pages.dev/#playground',
     repo: 'kyrven-react-pdf-viewer',
     text: es
-      ? 'Visor de PDF para React con un motor en Rust y WebAssembly. Los documentos se procesan en el navegador.'
-      : 'A React PDF viewer powered by Rust and WebAssembly. Documents are processed in the browser.',
+      ? 'Visor de PDF para React con un motor en Rust y WebAssembly. Los documentos se procesan localmente en el navegador.'
+      : 'A React PDF viewer powered by Rust and WebAssembly. Documents are processed locally in the browser.',
   },
 ];
+
 const github = 'https://github.com/OscarGE11';
 const linkedin = 'https://www.linkedin.com/in/oscar-garciaesp/';
 const email = 'geoscar1100@gmail.com';
 const labels = t.contact.labels;
+
 const contacts = [
   { icon: Mail, label: labels.email, href: 'mailto:' + email, value: email },
   {
@@ -91,309 +95,385 @@ const contacts = [
     <Analytics />
   </head>
   <body id="hero">
+    <div class="backdrop-grid" aria-hidden="true"></div>
+    <canvas id="scene-canvas" aria-hidden="true"></canvas>
+    <div class="backdrop-vignette" aria-hidden="true"></div>
+
     <header>
       <div class="bar">
-        <a class="brand" href="#hero" aria-label="Óscar García">
-          ÓG
-        </a>
-        <nav id="menu">
-          {(['about', 'experience', 'projects', 'contact'] as const).map(
+        <div class="brand-group">
+          <a class="brand" href="#hero" aria-label="Óscar García">ÓG</a>
+          <span class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            {t.nav.status}
+          </span>
+        </div>
+
+        <nav id="menu" aria-label={es ? 'Navegación principal' : 'Primary navigation'}>
+          {(['projects', 'experience', 'about', 'contact'] as const).map(
             (key) => (
               <a href={'#' + key}>{t.nav[key]}</a>
             ),
           )}
         </nav>
+
         <a
           class="lang"
           href={es ? '/en/' : '/'}
           hreflang={es ? 'en' : 'es'}
           aria-label={es ? 'Switch to English' : 'Cambiar a español'}
         >
-          <Languages size={16} />
+          <Languages size={15} />
           {t.nav.switchTo}
         </a>
+
         <button
+          class="menu-toggle"
+          type="button"
           aria-expanded="false"
           aria-controls="menu"
           aria-label={es ? 'Menú' : 'Menu'}
         >
-          <Menu size={21} />
-          <X size={21} />
+          <Menu size={20} />
+          <X size={20} />
         </button>
       </div>
     </header>
+
     <main>
-      <div class="intro">
-        <h1>Óscar García</h1>
-        <p class="role">{t.hero.title}</p>
-        <p class="summary">
-          {t.hero.description
-            .split(/(TypeScript|Rust|Python)/)
-            .map((part, i) => (i % 2 ? <strong>{part}</strong> : part))}
-        </p>
-        <div class="actions">
-          <a href="#contact">{t.hero.contactMe}</a>
-          <a href="#projects">{t.hero.viewProjects}</a>
-        </div>
-        <div class="social">
-          {[contacts[3], contacts[2], contacts[0]].map(
-            ({ icon: Icon, label, href }) => (
-              <a href={href} aria-label={label}>
-                <Icon />
-              </a>
-            ),
-          )}
-        </div>
-        <a class="down" href="#about" aria-label={t.about.title}>
-          <ArrowDown />
-        </a>
-      </div>
-      <section id="about">
+      <section class="hero" data-section="hero">
         <div class="wrap">
-          <h2>{t.about.title}</h2>
-          <div class="grid">
-            <div class="bio">
-              <p>{t.about.paragraph1}</p>
-              <p>{t.about.paragraph2}</p>
+          <div class="hero-inner">
+            <p class="hero-eyebrow" data-hero-reveal>
+              <span class="status-dot" aria-hidden="true"></span>
+              {t.hero.eyebrow}
+            </p>
+
+            <h1 data-hero-reveal>Óscar García</h1>
+
+            <p class="hero-summary" data-hero-reveal>
+              {t.hero.description
+                .split(/(TypeScript|Rust|Python)/)
+                .map((part, i) => (i % 2 ? <strong>{part}</strong> : part))}
+            </p>
+
+            <div class="hero-actions" data-hero-reveal>
+              <a class="btn btn-primary" href="#projects" data-magnetic>
+                {t.hero.viewProjects}
+                <ArrowUpRight size={16} />
+              </a>
+              <a class="btn btn-secondary" href="#contact" data-magnetic>
+                {t.hero.contactMe}
+              </a>
             </div>
-            <div class="stack">
-              {t.about.highlights.map(({ title, text }, i) => {
-                const Icon = [GraduationCap, Terminal, BookOpen][i];
-                return (
-                  <div class="row">
-                    <span class="icon">
-                      <Icon size={20} />
-                    </span>
-                    <div>
-                      <h3>{title}</h3>
-                      <p class="small">{text}</p>
-                    </div>
+
+            <div class="hero-footer" data-hero-reveal>
+              <div class="hero-socials">
+                {[contacts[3], contacts[2], contacts[0]].map(
+                  ({ icon: Icon, label, href }) => (
+                    <a
+                      href={href}
+                      aria-label={label}
+                      target={href.startsWith('http') ? '_blank' : undefined}
+                      rel={href.startsWith('http') ? 'noreferrer' : undefined}
+                    >
+                      <Icon size={16} />
+                      <span>{label}</span>
+                    </a>
+                  ),
+                )}
+              </div>
+
+              <a class="scroll-cue" href="#projects">
+                <span>{t.hero.scrollHint}</span>
+                <ArrowDown size={15} />
+              </a>
+            </div>
+          </div>
+
+          <aside class="carbon-specimen" data-hero-reveal aria-label={t.hero.carbonTitle}>
+            <span class="element-tile" aria-hidden="true">
+              <span class="element-num">06</span>
+              <span class="element-sym">C</span>
+              <span class="element-mass">12.01</span>
+            </span>
+            <span class="carbon-copy">
+              <span class="carbon-title">{t.hero.carbonTitle}</span>
+              <span class="carbon-caption">{t.hero.carbonCaption}</span>
+            </span>
+          </aside>
+        </div>
+      </section>
+
+      <section id="projects" data-section="projects">
+        <div class="wrap">
+          <div class="section-head" data-reveal>
+            <div class="section-meta">
+              <span class="section-index">{t.projects.index}</span>
+              <span>//</span>
+              <span>{t.projects.eyebrow}</span>
+            </div>
+            <div class="section-title-row">
+              <h2>{t.projects.title}</h2>
+              <p class="section-subtitle">{t.projects.subtitle}</p>
+            </div>
+            <div class="hairline" data-line></div>
+          </div>
+
+          <div class="projects-grid" data-stagger>
+            {projects.map((p) => (
+              <article class={'project-card ' + p.id} data-stagger-item data-tilt>
+                <a
+                  class="project-media"
+                  href={p.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <img
+                    width="1360"
+                    height="850"
+                    loading="eager"
+                    decoding="async"
+                    src={'/images/' + p.id + '.webp'}
+                    alt={(es ? 'Portada de ' : 'Homepage of ') + p.name}
+                  />
+                </a>
+
+                <div class="project-body">
+                  <div class="project-top">
+                    <h3>{p.name}</h3>
+                    <span class="project-badge">{p.badge}</span>
                   </div>
-                );
-              })}
-            </div>
+
+                  <p>{p.text}</p>
+
+                  <div class="tags">
+                    {p.tech.map((tech) => (
+                      <span>{tech}</span>
+                    ))}
+                  </div>
+
+                  <div class="project-links">
+                    <a href={p.url} target="_blank" rel="noreferrer">
+                      {p.id === 'dax'
+                        ? t.projects.viewProject
+                        : t.projects.tryViewer}
+                      <ExternalLink size={15} />
+                    </a>
+                    <a
+                      href={github + '/' + p.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <Github size={15} />
+                      {t.projects.sourceCode}
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
-      <section id="experience">
+
+      <section id="experience" data-section="experience">
         <div class="wrap">
-          <h2>{t.experience.title}</h2>
-          {t.experience.items.map((job, i) => (
-            <article class="card job">
-              <div class="heading">
-                <div class="row">
-                  <span class="icon">
-                    <Briefcase size={20} />
-                  </span>
-                  <div>
-                    <h3>{job.position}</h3>
-                    <strong>{job.company}</strong>
+          <div class="section-head" data-reveal>
+            <div class="section-meta">
+              <span class="section-index">{t.experience.index}</span>
+              <span>//</span>
+              <span>{t.experience.eyebrow}</span>
+            </div>
+            <h2>{t.experience.title}</h2>
+            <div class="hairline" data-line></div>
+          </div>
+
+          <div class="experience-list" data-stagger>
+            {t.experience.items.map((job, i) => (
+              <article class="exp-row" data-stagger-item>
+                <div class="exp-meta">
+                  <div class="exp-period">
+                    <span>{job.period}</span>
+                    {i === 0 && (
+                      <span class="badge-live">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        {t.experience.current}
+                      </span>
+                    )}
+                  </div>
+                  <div class="exp-company">{job.company}</div>
+                </div>
+
+                <div class="exp-content">
+                  <h3>{job.position}</h3>
+                  <ul class="exp-bullets">
+                    {job.description.map((line) => (
+                      <li>{line}</li>
+                    ))}
+                  </ul>
+                  <div class="tags">
+                    {job.technologies.map((tech) => (
+                      <span>{tech}</span>
+                    ))}
                   </div>
                 </div>
-                <div class="date">
-                  <Calendar size={16} />
-                  {job.period}
-                  {i === 0 && <b>{t.experience.current}</b>}
-                </div>
-              </div>
-              <ul>
-                {job.description.map((line) => (
-                  <li>{line}</li>
-                ))}
-              </ul>
-              <div class="tags">
-                {job.technologies.map((tech) => (
-                  <span>{tech}</span>
-                ))}
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
       </section>
-      <section id="skills">
+
+      <section id="about" data-section="about">
         <div class="wrap">
-          <h2>{t.skills.title}</h2>
-          <div class="grid">
-            {t.skills.categories.map((cat, i) => {
-              const Icon = [Code, Server, Wrench, Database][i];
-              return (
-                <article class="card">
-                  <h3>
-                    <span class="icon">
-                      <Icon />
-                    </span>
-                    {cat.title}
-                  </h3>
+          <div class="section-head" data-reveal>
+            <div class="section-meta">
+              <span class="section-index">{t.about.index}</span>
+              <span>//</span>
+              <span>{t.about.eyebrow}</span>
+            </div>
+            <h2>{t.about.title}</h2>
+            <div class="hairline" data-line></div>
+          </div>
+
+          <div class="about-top">
+            <div class="bio" data-reveal>
+              <p>{t.about.paragraph1}</p>
+              <p>{t.about.paragraph2}</p>
+            </div>
+
+            <div class="stack-panel" data-reveal>
+              <div class="panel-label">
+                <Layers size={15} />
+                {t.skills.title}
+              </div>
+              {t.skills.categories.map((cat) => (
+                <div class="stack-group">
+                  <h3>{cat.title}</h3>
                   <div class="tags">
                     {cat.skills.map((skill) => (
                       <span>{skill}</span>
                     ))}
                   </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-      <section id="projects">
-        <div class="wrap">
-          <h2>{t.projects.title}</h2>
-          <div class="grid">
-            {projects.map((p) => (
-              <article class={'card ' + p.id}>
-                <a class="project" href={p.url}>
-                  <img
-                    width="1360"
-                    height="850"
-                    loading="lazy"
-                    src={'/images/' + p.id + '.webp'}
-                    alt={(es ? 'Portada de ' : 'Homepage of ') + p.name}
-                  />
-                  <h3>
-                    {p.name}
-                    <ExternalLink size={20} />
-                  </h3>
-                </a>
-                <p>{p.text}</p>
-                <div class="tags">
-                  {p.tech.map((tech) => (
-                    <span>{tech}</span>
-                  ))}
                 </div>
-                <div class="links">
-                  <a href={p.url}>
-                    {p.id === 'dax'
-                      ? t.projects.viewProject
-                      : es
-                        ? 'Probar visor'
-                        : 'Try viewer'}
-                    <ExternalLink size={16} />
-                  </a>
-                  <a href={github + '/' + p.repo}>
-                    <Github size={16} />
-                    GitHub
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="education">
-        <div class="wrap">
-          <h2>{t.education.title}</h2>
-          <div class="grid">
-            <div>
-              <h3>
-                <GraduationCap />
-                {t.education.officialEducation}
-              </h3>
-              {t.education.educationItems.map((item) => (
-                <article class="card row">
-                  <span class="icon">
-                    <GraduationCap size={20} />
-                  </span>
-                  <div>
-                    <h4>{item.title}</h4>
-                    <strong>{item.institution}</strong>
-                    <p class="small">{item.period}</p>
-                  </div>
-                </article>
               ))}
             </div>
-            <div>
-              <h3>
-                <BookOpen />
-                {t.education.languages}
-              </h3>
-              <div class="card stack">
+          </div>
+
+          <div class="credentials-grid" data-stagger>
+            <div class="credential-col" data-stagger-item>
+              <div class="panel-label">
+                <GraduationCap size={15} />
+                {t.education.officialEducation}
+              </div>
+              <div class="edu-list">
+                {t.education.educationItems.map((item) => (
+                  <article class="edu-item">
+                    <div class="edu-item-top">
+                      <h4>{item.title}</h4>
+                      <span class="edu-period">{item.period}</span>
+                    </div>
+                    <span class="edu-institution">{item.institution}</span>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <div class="credential-col" data-stagger-item>
+              <div class="panel-label">
+                <Award size={15} />
+                {t.education.languages} &amp; {t.education.courses}
+              </div>
+              <div class="lang-strip">
                 {t.education.languagesList.map((l) => (
-                  <div class="language">
+                  <span class="lang-chip">
                     {l.language}
                     <b>{l.level}</b>
+                  </span>
+                ))}
+              </div>
+              <div class="cert-list">
+                {t.education.certifications.map((c) => (
+                  <div class="cert-row">
+                    <strong>{c.title}</strong>
+                    <span>{c.platform}</span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
-          <h3>
-            <Award />
-            {t.education.courses}
-          </h3>
-          <div class="grid courses">
-            {t.education.certifications.map((c) => (
-              <article class="card row">
-                <span class="icon">
-                  <Award size={16} />
-                </span>
-                <div>
-                  <h4>{c.title}</h4>
-                  <p>{c.platform}</p>
-                </div>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
-      <section id="contact">
+
+      <section id="contact" data-section="contact">
         <div class="wrap">
-          <h2>{t.contact.title}</h2>
-          <div class="grid">
-            <div>
-              <h3>{t.contact.letsTalk}</h3>
+          <div class="section-head" data-reveal>
+            <div class="section-meta">
+              <span class="section-index">{t.contact.index}</span>
+              <span>//</span>
+              <span>{t.contact.eyebrow}</span>
+            </div>
+            <h2>{t.contact.title}</h2>
+            <div class="hairline" data-line></div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-lead" data-reveal>
               <p>{t.contact.intro}</p>
-              <div class="card stack">
-                <h4>{t.contact.availability}</h4>
+              <div class="availability-box">
+                <div class="panel-label">{t.contact.availability}</div>
                 {t.contact.availabilityItems.map((item, i) => {
                   const Icon = i ? Car : MapPin;
                   return (
-                    <p class="row small">
-                      <Icon size={20} />
-                      {item}
-                    </p>
+                    <div class="availability-item">
+                      <Icon size={16} />
+                      <span>{item}</span>
+                    </div>
                   );
                 })}
               </div>
             </div>
-            <div>
-              <h3>{t.contact.contactInfo}</h3>
+
+            <div class="contact-links" data-stagger>
               {contacts.map(({ icon: Icon, label, href, value }) => (
-                <a class="card row" href={href}>
-                  <span class="icon">
-                    <Icon size={20} />
+                <a
+                  class="contact-row"
+                  href={href}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel={href.startsWith('http') ? 'noreferrer' : undefined}
+                  data-stagger-item
+                >
+                  <span class="contact-row-left">
+                    <span class="contact-icon">
+                      <Icon size={18} />
+                    </span>
+                    <span>
+                      <span class="contact-label">{label}</span>
+                      <span class="contact-value">{value}</span>
+                    </span>
                   </span>
-                  <span>
-                    <span class="small">{label}</span>
-                    {value}
-                  </span>
+                  <ArrowUpRight class="contact-arrow" size={18} />
                 </a>
               ))}
             </div>
           </div>
-          <footer>{t.contact.copyright}</footer>
+
+          <footer>
+            <span>{t.contact.copyright}</span>
+            <span class="footer-carbon" title={t.hero.carbonCaption}>
+              <span class="carbon-dot" aria-hidden="true"></span>
+              <span>06</span>
+              <span>·</span>
+              <strong>C</strong>
+              <span>·</span>
+              <span>12.011</span>
+            </span>
+          </footer>
         </div>
       </section>
     </main>
+
     <script>
-      const header = document.querySelector('header')!;
-      const toggle = header.querySelector('button')!;
-      function menu(open: boolean) {
-        header.classList.toggle('open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-      }
-      toggle.onclick = () => menu(!header.classList.contains('open'));
-      header.querySelector('nav')!.onclick = () => menu(false);
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && header.classList.contains('open')) {
-          menu(false);
-          toggle.focus();
-        }
-      });
-      function updateHeader() {
-        header.classList.toggle('scrolled', window.scrollY > 50);
-      }
-      updateHeader();
-      window.addEventListener('scroll', updateHeader, { passive: true });
+      import '../scripts/main';
     </script>
   </body>
 </html>
