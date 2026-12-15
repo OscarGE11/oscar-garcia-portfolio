@@ -17,7 +17,7 @@ export const translations = {
     hero: {
       title: 'Full-Stack Developer',
       description:
-        'Desarrollador full-stack con experiencia en Fintech. Trabajo con TypeScript de punta a punta y uso Python (FastAPI) para el backend en mis proyectos propios.',
+        'Trabajo con TypeScript en el sector financiero. En mis proyectos personales desarrollo herramientas en Rust y servicios con Python y FastAPI.',
       contactMe: 'Contáctame',
       viewProjects: 'Ver proyectos',
     },
@@ -26,24 +26,7 @@ export const translations = {
       paragraph1:
         'Organicé la migración de un sistema a arquitectura multitenant, reduciendo los tiempos de despliegue y agilizando el alta de nuevos tenants.',
       paragraph2:
-        'Me interesa que las aplicaciones escalen y que el equipo pueda trabajar con ellas sin fricción, como en la migración multitenant.',
-      highlights: [
-        {
-          title: 'TypeScript de punta a punta',
-          description:
-            'Frontend con TypeScript; backend con Python y FastAPI en proyectos propios',
-        },
-        {
-          title: 'Arquitectura multitenant',
-          description:
-            'Migración de build-time a run-time para escalar y dar de alta nuevos clientes con menos fricción',
-        },
-        {
-          title: 'Código mantenible',
-          description:
-            'Clean Code y decisiones técnicas pensadas para el equipo a largo plazo',
-        },
-      ],
+        'Me interesa que las aplicaciones puedan crecer y que el equipo pueda mantenerlas con facilidad.',
     },
     experience: {
       title: 'Experiencia laboral',
@@ -122,18 +105,6 @@ export const translations = {
     projects: {
       title: 'Proyectos destacados',
       viewProject: 'Ver proyecto',
-      items: [
-        {
-          title: 'Cerbero',
-          description:
-            'Tracker personal de gastos e ingresos con bot de Telegram y dashboard web. Registra movimientos desde el chat, visualiza categorías y consulta tu historial desde una interfaz Next.js conectada a Supabase.',
-        },
-        {
-          title: 'Vera Croma',
-          description:
-            'Generador de paletas de colores construido con Angular. Interfaz intuitiva para crear y explorar combinaciones de colores con vista previa en tiempo real.',
-        },
-      ],
     },
     education: {
       title: 'Formación',
@@ -199,7 +170,7 @@ export const translations = {
     hero: {
       title: 'Full-Stack Developer',
       description:
-        'Full-stack developer with Fintech experience. I work with TypeScript end to end and use Python (FastAPI) for the backend on my personal projects.',
+        'I work with TypeScript in fintech. In my own projects, I build Rust tools and backend services with Python and FastAPI.',
       contactMe: 'Contact Me',
       viewProjects: 'View Projects',
     },
@@ -208,24 +179,7 @@ export const translations = {
       paragraph1:
         'I led the migration of a system to a multitenant architecture, reducing deployment times and speeding up the onboarding of new tenants.',
       paragraph2:
-        'I care about applications that scale and about teams that can work on them without friction, as in the multitenant migration.',
-      highlights: [
-        {
-          title: 'TypeScript end to end',
-          description:
-            'TypeScript on the frontend; Python and FastAPI on the backend in personal projects',
-        },
-        {
-          title: 'Multitenant architecture',
-          description:
-            'Build-time to run-time migration to scale and onboard new clients with less friction',
-        },
-        {
-          title: 'Maintainable code',
-          description:
-            'Clean Code and technical decisions made with the long-term team in mind',
-        },
-      ],
+        'I care about building applications that scale and are easy for the team to maintain.',
     },
     experience: {
       title: 'Work Experience',
@@ -304,18 +258,6 @@ export const translations = {
     projects: {
       title: 'Featured Projects',
       viewProject: 'View Project',
-      items: [
-        {
-          title: 'Cerbero',
-          description:
-            'Personal expense and income tracker with a Telegram bot and web dashboard. Log transactions from chat, browse categories, and review your history through a Next.js interface backed by Supabase.',
-        },
-        {
-          title: 'Vera Croma',
-          description:
-            'A color palette generator tool built with Angular. Features an intuitive interface for creating and exploring color combinations with real-time preview.',
-        },
-      ],
     },
     education: {
       title: 'Education',
@@ -366,5 +308,3 @@ export const translations = {
     },
   },
 } as const;
-
-export type Translations = (typeof translations)['es'];

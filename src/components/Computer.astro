@@ -1,0 +1,128 @@
+﻿---
+const rows = [12, 12, 11, 10, 7];
+---
+
+<svg class="computer" viewBox="0 0 480 410" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="shell" x2=".6" y2="1">
+      <stop stop-color="#ffb28b" />
+      <stop offset="1" stop-color="#ff7645" />
+    </linearGradient>
+    <linearGradient id="side" x2="0" y2="1">
+      <stop stop-color="#cf542e" />
+      <stop offset="1" stop-color="#78331f" />
+    </linearGradient>
+    <radialGradient id="glass">
+      <stop stop-color="#1b472b" />
+      <stop offset="1" stop-color="#0a1915" />
+    </radialGradient>
+    <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0H4" stroke="#010906" stroke-opacity=".48" />
+    </pattern>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#80948b" opacity=".38" />
+    </pattern>
+    <radialGradient id="fade">
+      <stop stop-color="white" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </radialGradient>
+    <mask id="mask">
+      <rect width="480" height="410" fill="url(#fade)" />
+    </mask>
+  </defs>
+  <g mask="url(#mask)">
+    <rect width="480" height="410" fill="url(#dots)" />
+  </g>
+  <path d="M67 319Q6 290 68 268L283 205 462 270 255 400Z" fill="#080909" />
+  <g stroke="#120f0e" stroke-width="3" stroke-linejoin="round">
+    <path d="M135 260V289L307 322 384 280V245" fill="#66331f" />
+    <path
+      d="M118 74L209 38Q216 35 228 37L389 64Q406 66 406 87V250Q406 264 395 270L314 311Z"
+      fill="url(#side)"
+    />
+    <path
+      d="M117 74L208 37Q217 34 228 36L389 63Q399 64 402 72L312 115Z"
+      fill="#ffb592"
+    />
+    <path d="M351 98V289" stroke="#622e20" />
+    {Array.from({ length: 7 }, (_, i) => (
+      <path
+        d={'M' + (361 + i * 6) + ' ' + (120 - i * 3) + 'v46'}
+        stroke="#351f1b"
+      />
+    ))}
+    <g transform="matrix(1 .18 0 1 101 69)">
+      <rect width="226" height="205" rx="20" fill="url(#shell)" />
+      <rect
+        x="5"
+        y="5"
+        width="216"
+        height="195"
+        rx="16"
+        stroke="#ffd0af"
+        stroke-width="1.5"
+        opacity=".65"
+      />
+      <rect x="17" y="16" width="192" height="139" rx="15" fill="#ab4726" />
+      <rect x="24" y="23" width="181" height="129" rx="14" fill="#242626" />
+      <rect x="33" y="31" width="163" height="111" rx="19" fill="url(#glass)" />
+      <path
+        d="M44 91V52Q44 41 59 41H153"
+        stroke="#a8f5c2"
+        opacity=".14"
+        stroke-width="5"
+        stroke-linecap="round"
+      />
+      <path
+        d="M73 64L99 84 73 104M111 104H150"
+        stroke="#76ff55"
+        stroke-width="9"
+        style="filter:drop-shadow(0 0 6px #2cff0577)"
+      />
+      <rect
+        x="33"
+        y="31"
+        width="163"
+        height="111"
+        rx="19"
+        fill="url(#lines)"
+        stroke="none"
+      />
+      <circle cx="34" cy="177" r="5" fill="#72ff49" />
+      <path d="M125 176H198" stroke-width="7" stroke-linecap="round" />
+      <path d="M125 181H198" stroke="#ffb291" stroke-width="2" />
+    </g>
+    <path d="M118 285L42 326V340L243 381 319 338V324Z" fill="#813d29" />
+    <g transform="matrix(1 .2 -1 .55 118 284)">
+      <rect width="201" height="77" rx="6" fill="#ff9166" />
+      {rows.map((n, y) =>
+        Array.from({ length: n }, (_, x) => (
+          <rect
+            x={9 + x * 15 + (12 - n) * 3}
+            y={7 + y * 13}
+            width={y === 4 && x === 6 ? 68 : 13}
+            height="11"
+            rx="2"
+            fill={x === n - 1 && y === 2 ? '#8cff66' : '#343432'}
+            stroke-width="1.5"
+          />
+        )),
+      )}
+    </g>
+    <path
+      d="M404 262C469 253 457 301 395 316"
+      stroke="#67544a"
+      stroke-width="4"
+    />
+    <g transform="rotate(22 377 332)">
+      <rect x="354" y="305" width="46" height="61" rx="22" fill="#9c4326" />
+      <rect x="351" y="300" width="46" height="58" rx="22" fill="url(#shell)" />
+      <path d="M374 300V322M352 322H396" />
+    </g>
+  </g>
+  <path
+    d="M61 114v28m-14-14h28M333 24v18m-9-9h18M432 182v20m-10-10h20"
+    stroke="#8afa66"
+    stroke-width="3"
+  />
+</svg>
