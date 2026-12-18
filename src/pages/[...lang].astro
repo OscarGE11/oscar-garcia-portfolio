@@ -21,7 +21,6 @@ import {
   MapPin,
   Languages,
 } from 'lucide-astro';
-import Analytics from '@vercel/analytics/astro';
 
 import '../style.css';
 
@@ -87,9 +86,9 @@ const contacts = [
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description} />
     <link rel="icon" href="/favicon.svg" />
-    <link rel="alternate" hreflang="es" href="/" />
-    <link rel="alternate" hreflang="en" href="/en/" />
-    <Analytics />
+    <link rel="canonical" href={es ? 'https://oscarge.dev/' : 'https://oscarge.dev/en/'} />
+    <link rel="alternate" hreflang="es" href="https://oscarge.dev/" />
+    <link rel="alternate" hreflang="en" href="https://oscarge.dev/en/" />
   </head>
   <body id="hero">
     <div class="backdrop-grid" aria-hidden="true"></div>

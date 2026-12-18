@@ -2,6 +2,8 @@
 
 Bilingual static portfolio built with Astro. Use Node 24 and pnpm 10.
 
+Cloudflare Pages builds `main` with `pnpm build` and publishes `dist/` at https://oscarge.dev/.
+
 - `pnpm install --frozen-lockfile`
 - `pnpm dev`
 - `pnpm check`
