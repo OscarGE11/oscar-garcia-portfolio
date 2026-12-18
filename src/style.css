@@ -323,7 +323,7 @@ h2 {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 112px 0 44px;
+  padding: 112px 0 104px;
 }
 
 .hero .wrap {
@@ -341,16 +341,24 @@ h2 {
 .carbon-specimen {
   position: absolute;
   right: var(--gutter);
-  bottom: 0;
+  top: calc(100% - 56px);
   display: inline-flex;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 360px;
+}
+
+.carbon-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .element-tile {
   position: relative;
   width: 40px;
   height: 40px;
+  margin-top: 2px;
   flex: none;
   border-radius: 8px;
   border: 1px solid var(--accent-border);
@@ -393,6 +401,43 @@ h2 {
   font-family: var(--font-mono);
   font-size: 14px;
   color: var(--ink-secondary);
+}
+
+.carbon-title {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.carbon-note {
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+.carbon-quote {
+  margin: 6px 0 0;
+  padding-left: 10px;
+  border-left: 1px solid var(--accent-border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.carbon-quote p {
+  font-size: 12px;
+  line-height: 1.48;
+  font-style: italic;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+.carbon-quote cite {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 11px;
+  color: var(--ink-muted);
 }
 
 h1 {
@@ -960,12 +1005,20 @@ footer {
 }
 
 /* Responsive */
-@media (max-width: 960px) {
-  .carbon-specimen {
-    position: static;
-    margin-top: 28px;
+@media (max-width: 1120px) {
+  .hero {
+    padding-bottom: 44px;
   }
 
+  .carbon-specimen {
+    position: static;
+    top: auto;
+    margin-top: 28px;
+    max-width: 460px;
+  }
+}
+
+@media (max-width: 960px) {
   .projects-grid,
   .about-top,
   .credentials-grid,

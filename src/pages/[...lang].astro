@@ -182,7 +182,14 @@ const contacts = [
               <span class="element-sym">C</span>
               <span class="element-mass">12.011</span>
             </span>
-            <span class="carbon-title">{t.hero.carbonTitle}</span>
+            <div class="carbon-meta">
+              <span class="carbon-title">{t.hero.carbonTitle}</span>
+              <p class="carbon-note">{t.hero.carbonNote}</p>
+              <blockquote class="carbon-quote">
+                <p>{t.hero.carbonQuote}</p>
+                <cite>— {t.hero.carbonQuoteAuthor}</cite>
+              </blockquote>
+            </div>
           </aside>
         </div>
       </section>
@@ -396,7 +403,10 @@ const contacts = [
 
           <footer>
             <span>{t.contact.copyright}</span>
-            <span class="footer-carbon" title={t.hero.carbonTitle}>
+            <span
+              class="footer-carbon"
+              title={`${t.hero.carbonTitle} — ${t.hero.carbonNote}`}
+            >
               <span class="carbon-dot" aria-hidden="true"></span>
               <span>06</span>
               <span>·</span>

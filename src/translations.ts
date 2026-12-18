@@ -22,6 +22,11 @@ export const translations = {
       contactMe: 'Escríbeme',
       viewProjects: 'Ver proyectos',
       carbonTitle: 'Carbono · Elemento 06',
+      carbonNote:
+        'Base esencial de casi todo lo que nos rodea y usamos a diario. Como el buen software.',
+      carbonQuote:
+        '«El carbono es abundante en el cosmos. Forma moléculas maravillosamente complejas, ideales para la vida.»',
+      carbonQuoteAuthor: 'Carl Sagan, Cosmos',
     },
     projects: {
       index: '01',
@@ -185,6 +190,11 @@ export const translations = {
       contactMe: 'Get in touch',
       viewProjects: 'View projects',
       carbonTitle: 'Carbon · Element 06',
+      carbonNote:
+        'The foundational element behind almost everything around us and in daily use. Just like good software.',
+      carbonQuote:
+        '“Carbon is abundant in the cosmos. It makes marvelously complex molecules, good for life.”',
+      carbonQuoteAuthor: 'Carl Sagan, Cosmos',
     },
     projects: {
       index: '01',
