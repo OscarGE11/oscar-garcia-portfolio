@@ -6,7 +6,6 @@ import '@fontsource-variable/jetbrains-mono';
 import { translations, type Locale } from '../translations';
 
 import {
-  ArrowDown,
   ArrowUpRight,
   Menu,
   X,
@@ -37,25 +36,23 @@ const t = translations[lang];
 const projects = [
   {
     id: 'dax',
-    badge: es ? 'Terminal Nativa' : 'Native Terminal',
     tech: ['Rust', 'egui', 'OpenGL'],
     name: 'daX',
     url: 'https://dax-terminal.pages.dev/',
     repo: 'dax',
     text: es
-      ? 'Terminal nativa en Rust para macOS, Windows y Linux. Incluye pestañas, un prompt acelerado por GPU y un visor de Markdown.'
-      : 'Native Rust terminal for macOS, Windows and Linux with tabs, a GPU-rendered prompt and a Markdown viewer.',
+      ? 'Terminal nativa para macOS, Windows y Linux. Incluye pestañas, un visor de Markdown y un prompt acelerado por GPU.'
+      : 'A native terminal for macOS, Windows and Linux. It supports tabs, renders the prompt on the GPU and includes a Markdown viewer.',
   },
   {
     id: 'kyrven',
-    badge: 'React + WASM',
     tech: ['React', 'Rust', 'WebAssembly'],
     name: 'Kyrven PDF',
     url: 'https://kyrven-pdf.pages.dev/#playground',
     repo: 'kyrven-react-pdf-viewer',
     text: es
-      ? 'Visor de PDF para React con un motor en Rust y WebAssembly. Los documentos se procesan localmente en el navegador.'
-      : 'A React PDF viewer powered by Rust and WebAssembly. Documents are processed locally in the browser.',
+      ? 'Un visor de PDF para React. El navegador procesa los documentos en tu equipo, sin subirlos a un servidor.'
+      : 'A PDF viewer for React. The browser processes each document on your device without uploading it to a server.',
   },
 ];
 
@@ -103,8 +100,7 @@ const contacts = [
       <div class="bar">
         <div class="brand-group">
           <a class="brand" href="#hero" aria-label="Óscar García">ÓG</a>
-          <span class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
+          <span class="location">
             {t.nav.status}
           </span>
         </div>
@@ -123,7 +119,7 @@ const contacts = [
           hreflang={es ? 'en' : 'es'}
           aria-label={es ? 'Switch to English' : 'Cambiar a español'}
         >
-          <Languages size={15} />
+          <Languages size={16} stroke-width={1.5} />
           {t.nav.switchTo}
         </a>
 
@@ -144,25 +140,20 @@ const contacts = [
       <section class="hero" data-section="hero">
         <div class="wrap">
           <div class="hero-inner">
-            <p class="hero-eyebrow" data-hero-reveal>
-              <span class="status-dot" aria-hidden="true"></span>
-              {t.hero.eyebrow}
-            </p>
+            <p class="hero-role" data-hero-reveal>{t.hero.title}</p>
 
             <h1 data-hero-reveal>Óscar García</h1>
 
             <p class="hero-summary" data-hero-reveal>
-              {t.hero.description
-                .split(/(TypeScript|Rust|Python)/)
-                .map((part, i) => (i % 2 ? <strong>{part}</strong> : part))}
+              {t.hero.description}
             </p>
 
             <div class="hero-actions" data-hero-reveal>
-              <a class="btn btn-primary" href="#projects" data-magnetic>
+              <a class="btn btn-primary" href="#projects">
                 {t.hero.viewProjects}
-                <ArrowUpRight size={16} />
+                <ArrowUpRight size={16} stroke-width={1.5} />
               </a>
-              <a class="btn btn-secondary" href="#contact" data-magnetic>
+              <a class="btn btn-secondary" href="#contact">
                 {t.hero.contactMe}
               </a>
             </div>
@@ -177,17 +168,12 @@ const contacts = [
                       target={href.startsWith('http') ? '_blank' : undefined}
                       rel={href.startsWith('http') ? 'noreferrer' : undefined}
                     >
-                      <Icon size={16} />
+                      <Icon size={16} stroke-width={1.5} />
                       <span>{label}</span>
                     </a>
                   ),
                 )}
               </div>
-
-              <a class="scroll-cue" href="#projects">
-                <span>{t.hero.scrollHint}</span>
-                <ArrowDown size={15} />
-              </a>
             </div>
           </div>
 
@@ -195,34 +181,23 @@ const contacts = [
             <span class="element-tile" aria-hidden="true">
               <span class="element-num">06</span>
               <span class="element-sym">C</span>
-              <span class="element-mass">12.01</span>
+              <span class="element-mass">12.011</span>
             </span>
-            <span class="carbon-copy">
-              <span class="carbon-title">{t.hero.carbonTitle}</span>
-              <span class="carbon-caption">{t.hero.carbonCaption}</span>
-            </span>
+            <span class="carbon-title">{t.hero.carbonTitle}</span>
           </aside>
         </div>
       </section>
 
       <section id="projects" data-section="projects">
         <div class="wrap">
-          <div class="section-head" data-reveal>
-            <div class="section-meta">
-              <span class="section-index">{t.projects.index}</span>
-              <span>//</span>
-              <span>{t.projects.eyebrow}</span>
-            </div>
-            <div class="section-title-row">
-              <h2>{t.projects.title}</h2>
-              <p class="section-subtitle">{t.projects.subtitle}</p>
-            </div>
-            <div class="hairline" data-line></div>
+          <div class="section-head">
+            <h2><span class="section-index" aria-hidden="true">{t.projects.index}</span> {t.projects.title}</h2>
+            <div class="hairline"></div>
           </div>
 
-          <div class="projects-grid" data-stagger>
+          <div class="projects-grid">
             {projects.map((p) => (
-              <article class={'project-card ' + p.id} data-stagger-item data-tilt>
+              <article class="project-card">
                 <a
                   class="project-media"
                   href={p.url}
@@ -240,32 +215,25 @@ const contacts = [
                 </a>
 
                 <div class="project-body">
-                  <div class="project-top">
-                    <h3>{p.name}</h3>
-                    <span class="project-badge">{p.badge}</span>
-                  </div>
+                  <h3>{p.name}</h3>
 
                   <p>{p.text}</p>
 
-                  <div class="tags">
-                    {p.tech.map((tech) => (
-                      <span>{tech}</span>
-                    ))}
-                  </div>
+                  <div class="technologies">{p.tech.join(', ')}</div>
 
                   <div class="project-links">
                     <a href={p.url} target="_blank" rel="noreferrer">
                       {p.id === 'dax'
                         ? t.projects.viewProject
                         : t.projects.tryViewer}
-                      <ExternalLink size={15} />
+                      <ExternalLink size={16} stroke-width={1.5} />
                     </a>
                     <a
                       href={github + '/' + p.repo}
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <Github size={15} />
+                      <Github size={16} stroke-width={1.5} />
                       {t.projects.sourceCode}
                     </a>
                   </div>
@@ -278,28 +246,17 @@ const contacts = [
 
       <section id="experience" data-section="experience">
         <div class="wrap">
-          <div class="section-head" data-reveal>
-            <div class="section-meta">
-              <span class="section-index">{t.experience.index}</span>
-              <span>//</span>
-              <span>{t.experience.eyebrow}</span>
-            </div>
-            <h2>{t.experience.title}</h2>
-            <div class="hairline" data-line></div>
+          <div class="section-head">
+            <h2><span class="section-index" aria-hidden="true">{t.experience.index}</span> {t.experience.title}</h2>
+            <div class="hairline"></div>
           </div>
 
-          <div class="experience-list" data-stagger>
-            {t.experience.items.map((job, i) => (
-              <article class="exp-row" data-stagger-item>
+          <div class="experience-list">
+            {t.experience.items.map((job) => (
+              <article class="exp-row">
                 <div class="exp-meta">
                   <div class="exp-period">
                     <span>{job.period}</span>
-                    {i === 0 && (
-                      <span class="badge-live">
-                        <span class="status-dot" aria-hidden="true"></span>
-                        {t.experience.current}
-                      </span>
-                    )}
                   </div>
                   <div class="exp-company">{job.company}</div>
                 </div>
@@ -311,11 +268,7 @@ const contacts = [
                       <li>{line}</li>
                     ))}
                   </ul>
-                  <div class="tags">
-                    {job.technologies.map((tech) => (
-                      <span>{tech}</span>
-                    ))}
-                  </div>
+                  <div class="technologies">{job.technologies.join(', ')}</div>
                 </div>
               </article>
             ))}
@@ -325,44 +278,35 @@ const contacts = [
 
       <section id="about" data-section="about">
         <div class="wrap">
-          <div class="section-head" data-reveal>
-            <div class="section-meta">
-              <span class="section-index">{t.about.index}</span>
-              <span>//</span>
-              <span>{t.about.eyebrow}</span>
-            </div>
-            <h2>{t.about.title}</h2>
-            <div class="hairline" data-line></div>
+          <div class="section-head">
+            <h2><span class="section-index" aria-hidden="true">{t.about.index}</span> {t.about.title}</h2>
+            <div class="hairline"></div>
           </div>
 
           <div class="about-top">
-            <div class="bio" data-reveal>
+            <div class="bio">
               <p>{t.about.paragraph1}</p>
               <p>{t.about.paragraph2}</p>
             </div>
 
-            <div class="stack-panel" data-reveal>
+            <div class="stack-panel">
               <div class="panel-label">
-                <Layers size={15} />
+                <Layers size={16} stroke-width={1.5} />
                 {t.skills.title}
               </div>
               {t.skills.categories.map((cat) => (
                 <div class="stack-group">
                   <h3>{cat.title}</h3>
-                  <div class="tags">
-                    {cat.skills.map((skill) => (
-                      <span>{skill}</span>
-                    ))}
-                  </div>
+                  <div class="technologies">{cat.skills.join(', ')}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div class="credentials-grid" data-stagger>
-            <div class="credential-col" data-stagger-item>
+          <div class="credentials-grid">
+            <div class="credential-col">
               <div class="panel-label">
-                <GraduationCap size={15} />
+                <GraduationCap size={16} stroke-width={1.5} />
                 {t.education.officialEducation}
               </div>
               <div class="edu-list">
@@ -378,14 +322,14 @@ const contacts = [
               </div>
             </div>
 
-            <div class="credential-col" data-stagger-item>
+            <div class="credential-col">
               <div class="panel-label">
-                <Award size={15} />
-                {t.education.languages} &amp; {t.education.courses}
+                <Award size={16} stroke-width={1.5} />
+                {t.education.languages}, {t.education.courses}
               </div>
               <div class="lang-strip">
                 {t.education.languagesList.map((l) => (
-                  <span class="lang-chip">
+                  <span class="language">
                     {l.language}
                     <b>{l.level}</b>
                   </span>
@@ -406,18 +350,13 @@ const contacts = [
 
       <section id="contact" data-section="contact">
         <div class="wrap">
-          <div class="section-head" data-reveal>
-            <div class="section-meta">
-              <span class="section-index">{t.contact.index}</span>
-              <span>//</span>
-              <span>{t.contact.eyebrow}</span>
-            </div>
-            <h2>{t.contact.title}</h2>
-            <div class="hairline" data-line></div>
+          <div class="section-head">
+            <h2><span class="section-index" aria-hidden="true">{t.contact.index}</span> {t.contact.title}</h2>
+            <div class="hairline"></div>
           </div>
 
           <div class="contact-grid">
-            <div class="contact-lead" data-reveal>
+            <div class="contact-lead">
               <p>{t.contact.intro}</p>
               <div class="availability-box">
                 <div class="panel-label">{t.contact.availability}</div>
@@ -425,7 +364,7 @@ const contacts = [
                   const Icon = i ? Car : MapPin;
                   return (
                     <div class="availability-item">
-                      <Icon size={16} />
+                      <Icon size={16} stroke-width={1.5} />
                       <span>{item}</span>
                     </div>
                   );
@@ -433,25 +372,24 @@ const contacts = [
               </div>
             </div>
 
-            <div class="contact-links" data-stagger>
+            <div class="contact-links">
               {contacts.map(({ icon: Icon, label, href, value }) => (
                 <a
                   class="contact-row"
                   href={href}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noreferrer' : undefined}
-                  data-stagger-item
                 >
                   <span class="contact-row-left">
                     <span class="contact-icon">
-                      <Icon size={18} />
+                      <Icon size={16} stroke-width={1.5} />
                     </span>
                     <span>
                       <span class="contact-label">{label}</span>
                       <span class="contact-value">{value}</span>
                     </span>
                   </span>
-                  <ArrowUpRight class="contact-arrow" size={18} />
+                  <ArrowUpRight class="contact-arrow" size={16} stroke-width={1.5} />
                 </a>
               ))}
             </div>
@@ -459,7 +397,7 @@ const contacts = [
 
           <footer>
             <span>{t.contact.copyright}</span>
-            <span class="footer-carbon" title={t.hero.carbonCaption}>
+            <span class="footer-carbon" title={t.hero.carbonTitle}>
               <span class="carbon-dot" aria-hidden="true"></span>
               <span>06</span>
               <span>·</span>
