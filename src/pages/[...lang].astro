@@ -35,6 +35,7 @@ const t = translations[lang];
 const projects = [
   {
     id: 'dax',
+    image: '/images/dax.webp?v=20261218',
     tech: ['Rust', 'egui', 'OpenGL'],
     name: 'daX',
     url: 'https://dax-terminal.pages.dev/',
@@ -45,6 +46,7 @@ const projects = [
   },
   {
     id: 'kyrven',
+    image: '/images/kyrven.webp?v=20261218',
     tech: ['React', 'Rust', 'WebAssembly'],
     name: 'Kyrven PDF',
     url: 'https://kyrven-pdf.pages.dev/#playground',
@@ -215,7 +217,7 @@ const contacts = [
                     height="850"
                     loading="eager"
                     decoding="async"
-                    src={'/images/' + p.id + '.webp'}
+                    src={p.image}
                     alt={(es ? 'Portada de ' : 'Homepage of ') + p.name}
                   />
                 </a>
